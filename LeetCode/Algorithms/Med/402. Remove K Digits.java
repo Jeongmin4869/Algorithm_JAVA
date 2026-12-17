@@ -4,19 +4,23 @@ class Solution {
 
         for(int i=0; i<num.length(); i++){
             int n = num.charAt(i) - '0';
-            if(!stack.isEmpty() && stack.peek()>n){
-                stack.pop();
-                stack.push(n);
+            while(k>0 && !stack.isEmpty() && stack.peek()>n){
+                stack.pop();    
+                k -- ;            
             }
+            stack.push(n);
         }
 
         if(stack.size() == 0) return "0";
 
         StringBuilder sb = new StringBuilder();
         while(!stack.isEmpty()){
-            sb.append(String.valueOf(stack.pop()));
+            sb.insert(0, String.valueOf(stack.pop()));
         }
         
+        while(sb.length() > 1 && sb.charAt(0) == '0'){
+            sb.deleteCharAt(0);
+        }
         return sb.toString();
     }
 }
