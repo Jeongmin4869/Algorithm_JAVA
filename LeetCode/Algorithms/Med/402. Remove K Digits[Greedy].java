@@ -11,6 +11,11 @@ class Solution {
             stack.push(n);
         }
 
+        while(k>0){
+            stack.pop();   
+            k--;
+        }
+
         if(stack.size() == 0) return "0";
 
         StringBuilder sb = new StringBuilder();
