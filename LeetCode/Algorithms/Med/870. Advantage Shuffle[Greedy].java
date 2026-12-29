@@ -23,9 +23,13 @@ class Solution {
 
         Collections.sort(list);
         Arrays.sort(nums1);
-        int idx = 0;
-        for(Node node : list){
-            result[node.idx] = nums1[idx++];
+        int left = 0, right = N-1;
+        for(int nums : nums1){
+            if(nums > list.get(left).num){
+                result[list.get(left++).idx] = nums;
+            }else {
+                result[list.get(right--).idx] = nums;
+            }
         }
 
         return result;
