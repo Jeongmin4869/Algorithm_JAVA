@@ -2,6 +2,22 @@ class Solution {
     public int smallestRangeII(int[] nums, int k) {
         Arrays.sort(nums);
         int N = nums.length;
+        int min = nums[N-1]-nums[0]; 
+
+        for(int i=0; i<N-1; i++){
+            int nowmax= Math.max(nums[i]+k, nums[N-1]-k);
+            int nowmin = Math.min(nums[0]+k, nums[i+1]-k);
+            min = Math.min(min, nowmax-nowmin);
+        }
+        return min;
+    }
+}
+
+/*
+class Solution {
+    public int smallestRangeII(int[] nums, int k) {
+        Arrays.sort(nums);
+        int N = nums.length;
         int min = nums[N-1];
 
         for(int i=0; i<N; i++){
@@ -17,3 +33,4 @@ class Solution {
         return min;
     }
 }
+*/
